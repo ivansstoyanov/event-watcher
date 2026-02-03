@@ -55,7 +55,12 @@ EVM event fetcher with an extensible architecture for tracking smart contract ev
 
 This project can be run in various ways, including locally for development, as standalone Docker containers, or fully orchestrated with Docker Compose. For detailed instructions on each method, please refer to our comprehensive guide:
 
--   [How to Run the Project](./docs/RunningTheProject.md)
+### QUICK Prod Start
+```
+docker-compose -f docker-compose-prod.yml up -d --build
+```
+
+-   [How to Run the Project (Detailed)](./docs/RunningTheProject.md)
 
 ## 🔧 Configuration
 
