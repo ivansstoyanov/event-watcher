@@ -1,0 +1,21 @@
+{
+  "chains": [
+    {
+      "chainId": 1,
+      "name": "ethereum",
+      "rpcUrls": ["https://mainnet.infura.io/v3/test"],
+      "pollBlockChunkSize": 100,
+      "pollIntervalMs": 5000,
+      "pollRetries": 3
+    }
+  ],
+  "contracts": [
+    {
+      "chainId": 1,
+      "address": "0xbD6C7B0d2f68c2b7805d88388319cfB6EcB50eA9",
+      "name": "FeeCollector",
+      "events": ["FeesCollected"],
+      "startBlock": 10000000
+    }
+  ]
+}

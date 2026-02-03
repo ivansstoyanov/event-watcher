@@ -1,0 +1,21 @@
+{
+    "chains": [{
+        "chainId": 1,
+        "name": "ethereum",
+        "rpcUrls": [
+            "https://eth.llamarpc.com"
+        ],
+        "pollBlockChunkSize": 10,
+        "pollIntervalMs": 15000,
+        "pollRetries": 5
+    }],
+    "contracts": [
+        {
+            "chainId": 1,
+            "address": "0xbD6C7B0d2f68c2b7805d88388319cfB6EcB50eA9",
+            "name": "FeeCollector",
+            "events": ["FeesCollected"],
+            "startBlock": 21600000
+        }
+    ]
+}

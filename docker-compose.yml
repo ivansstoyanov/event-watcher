@@ -1,0 +1,63 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:6-jammy
+    container_name: events-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: eventsdb
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  fetcher:
+    build:
+      context: .
+      dockerfile: fetcher/Dockerfile.fetcher
+    container_name: evm-event-fetcher
+    volumes:
+      - ./config:/app/config
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/eventsdb
+      MONGODB_WAIT_HOST: mongo:27017
+      PORT: 3001
+      LOG_LEVEL: info
+      CONFIG_FILE: default
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  reader:
+    build:
+      context: .
+      dockerfile: reader/Dockerfile.reader
+    container_name: evm-event-reader
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config:/app/config
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/eventsdb
+      MONGODB_WAIT_HOST: mongo:27017
+      PORT: 3000
+      LOG_LEVEL: info
+      CONFIG_FILE: default
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  mongo-data:

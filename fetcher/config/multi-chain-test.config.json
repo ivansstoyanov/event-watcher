@@ -1,0 +1,21 @@
+{
+  "chains": [
+    {
+      "chainId": 137,
+      "name": "polygon",
+      "rpcUrls": ["https://polygon-rpc.com/", "https://matic-mainnet.chainstacklabs.com"],
+      "pollBlockChunkSize": 200,
+      "pollIntervalMs": 3000,
+      "pollRetries": 5
+    }
+  ],
+  "contracts": [
+    {
+      "chainId": 137,
+      "address": "0x1234567890123456789012345678901234567890",
+      "name": "TestContract",
+      "events": ["Transfer", "Approval"],
+      "startBlock": 20000000
+    }
+  ]
+}
